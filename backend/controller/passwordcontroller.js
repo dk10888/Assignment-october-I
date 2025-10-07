@@ -3,10 +3,18 @@ import Password from "../model/model.js";
 export const addpassword = async (req, res) => {
   console.log("POST body received:", req.body);
   try {
-    const { name, email, password } = req.body;
-    const newp = new Password({ name, email, password });
-    await newp.save();
-    res.status(200).json(newp);
+    const { name, email, title, url, password } = req.body;
+
+    const newPassword = new Password({
+      name,
+      email,
+      title,
+      url,
+      password,
+    });
+
+    await newPassword.save();
+    res.status(200).json(newPassword);
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Failed to save password" });
